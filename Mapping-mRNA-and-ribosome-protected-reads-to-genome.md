@@ -1,8 +1,13 @@
-Merge all fastq files from an experiment into a single fastq file ```data.fq```
+###Trim adapters from reads using [cutadapt]()
 
-Trim adapters from reads
+    cutadapt --trim-n -O 1 -m 5 -a <3' adapter> -o data.trim.fq data.fq
 
-`cutadapt --trim-n -O 1 -m 5 -a <3' adapter> -o data.trim.fq data.fq`
+###Remove reads that map to ribosomal RNAs (rRNAs)
+Map reads to rRNA allowing up to 2 mismatches
 
-Remove reads that map to ribosomal RNAs (rRNAs)
+    bowtie -p <#_of_cores> -v 2 --un data.unmap.trim.fq ./rrna_bowtie data.trim.fq -S data.rrna_map.sam
 
+###Map non-rRNA reads to yeast genome
+We map non-rRNA reads to the yeast genome in two steps. In the first step, we allow two mismatches between the read and the coding sequence. We trim the 5' nucleotide of a read if a mismatch occurs in the first (5' end) base of a read. These mismatches are likely due to the addition of untemplated bases in the 5' ends of reads by reverse transcriptase during cDNA synthesis ([1](http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085270),[2](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4248317/)).
+
+    bowtie -p <#_of_cores> -v 2 --best ./Scer_bowtie $fp/data.r0.fq -S $fp/data.aln.r0.sam
