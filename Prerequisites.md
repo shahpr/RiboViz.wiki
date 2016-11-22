@@ -15,5 +15,5 @@ Download _S. cerevisiae_ coding sequences from [here](google.com).
 ##Generate [Bowtie]() indices
 [Bowtie]() indices will be used for mapping raw sequencing reads to either ribosomal RNA or ORFs in yeast.
 
-    bowtie-build rRNA.fa rRNA
-    bowtie-build Scer.fa Scer
+    bowtie-build rRNA.fa rRNA_bowtie
+    bowtie-build Scer.fa Scer_bowtie
