@@ -6,5 +6,5 @@ The plots also allow the user to compare data with aggregates of other data sets
 
 Currently, the literature consists of a mix of studies, some which use cycloheximide and some which use flash freezing. In general, each experimental step can potentially cause spurious results ands distortions in the data output. Three of the **RiboViz** visualizations will surface potential biases in the data by providing the user the ability to compare and contrast different data sets obtained by different experimental conditions.
 
-In addition to the metagenomic analyses, an R/Shiny integration allows the user to select a gene of interest and compare ribosomal densities along its ORF with up to three other data sets. 
+In addition to the metagenomic analyses, a R/Shiny integration allows the user to select a gene of interest and compare ribosomal densities along its ORF with up to three other data sets. 
 
